@@ -9,9 +9,9 @@ import pymupdf4llm.helpers.document_layout
 
 _pvt = tuple(map(int, pymupdf.__version__.split(".")))
 
-if _pvt != VERSION_TUPLE:
+if _pvt < (1, 27, 0):
     raise ImportError(
-        f"Requires PyMuPDF {VERSION=} {VERSION_TUPLE=}, but you have {pymupdf.__version__=} {_pvt=}"
+        f"pymupdf4llm requires PyMuPDF >= 1.27.0, got {pymupdf.__version__}"
     )
 
 __version__ = VERSION
